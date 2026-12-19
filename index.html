@@ -3995,6 +3995,195 @@ body.night .splash-card p {
     }
 }
 
+
+/* =========================================================
+   ATMOSPHERE + SCENE POLISH
+========================================================= */
+body {
+    --sky-top: #b9d6e8;
+    --sky-mid: #e8edf0;
+    --sky-bottom: #f5e4cf;
+    background:
+        radial-gradient(ellipse at 50% 15%, rgba(255,255,255,.62), transparent 42%),
+        linear-gradient(160deg,var(--sky-top),var(--sky-mid) 54%,var(--sky-bottom));
+    transition: color 2s ease, background 2s ease;
+}
+body.day {
+    background:
+        radial-gradient(ellipse at 50% 4%,rgba(255,255,255,.82),transparent 48%),
+        linear-gradient(160deg,var(--sky-top),var(--sky-mid) 58%,var(--sky-bottom));
+}
+body.sunset {
+    background:
+        radial-gradient(ellipse at 50% 75%,rgba(255,213,153,.32),transparent 45%),
+        linear-gradient(160deg,var(--sky-top),var(--sky-mid) 48%,var(--sky-bottom));
+}
+body.night {
+    background:
+        radial-gradient(ellipse at 75% 10%,rgba(145,176,220,.16),transparent 35%),
+        linear-gradient(160deg,var(--sky-top),var(--sky-mid) 58%,var(--sky-bottom));
+}
+body.ramadan .fasting-card { display:block !important; }
+body:not(.ramadan) .fasting-card { display:none !important; }
+.content > .fasting-card { grid-column:1 / -1; }
+.fasting-card .fasting-bar { display:grid !important; margin-top:12px; }
+.fasting-notify-settings { display:block; margin:14px 0 0; }
+.fasting-notify-settings .notify-setting { width:100%; }
+.fasting-card .fasting-item { min-width:0; }
+
+/* Hanging lamps live only inside the mosque illustration, never over cards. */
+.mosque-wrapper { isolation:isolate; }
+.mosque-wrapper .lanterns {
+    position:absolute; inset:0; z-index:8; overflow:visible;
+    pointer-events:none;
+}
+.mosque-wrapper .lantern {
+    top:-2px; width:48px; height:104px;
+    filter:drop-shadow(0 7px 12px rgba(94,65,32,.2));
+}
+.mosque-wrapper .lantern-left { left:5%; }
+.mosque-wrapper .lantern-right { right:5%; }
+.mosque-wrapper .lantern::before {
+    height:42px; background:linear-gradient(90deg,#8b714d,#d8c39c,#8b714d);
+}
+.mosque-wrapper .lantern-body {
+    top:38px; width:34px; height:48px;
+    border-radius:8px 8px 12px 12px;
+    background:
+      linear-gradient(90deg,rgba(108,73,36,.85),rgba(255,231,174,.9) 22%,rgba(255,194,91,.72) 50%,rgba(255,232,177,.9) 78%,rgba(108,73,36,.85));
+    border:1px solid rgba(255,244,210,.9);
+    box-shadow:0 0 16px rgba(255,190,91,.48),0 0 38px rgba(255,192,99,.28),inset 0 0 12px rgba(255,255,255,.42);
+}
+.mosque-wrapper .lantern-body::before {
+    inset:5px 7px; width:auto; height:auto;
+    border:1px solid rgba(255,249,220,.65);
+    background:repeating-linear-gradient(90deg,transparent 0 5px,rgba(255,255,255,.2) 5px 6px);
+}
+.mosque-wrapper .lantern-body::after {
+    bottom:-8px; width:16px; height:8px;
+    background:linear-gradient(90deg,#8b6237,#f0cf8a,#8b6237);
+}
+body.ketupat .mosque-wrapper .lanterns { opacity:0; visibility:hidden; }
+body:not(.night) .stars { opacity:.08; transition:opacity 2s ease; }
+body.night .stars { opacity:1; }
+.star { box-shadow:0 0 8px currentColor,0 0 18px rgba(226,235,255,.35); }
+body.night .star { background:#e7efff; }
+
+/* Give the mosque layered stone, metal and warm illuminated windows. */
+.mosque { filter:drop-shadow(0 16px 18px rgba(42,48,58,.16)); }
+.mosque-main,.mosque-roof,.dome,.dome-neck,.minaret,.minaret::before,
+.mosque-ground,.mosque-platform {
+    background:linear-gradient(105deg,rgba(67,72,79,.9),rgba(157,151,135,.96) 24%,rgba(91,94,96,.95) 52%,rgba(190,174,143,.9) 78%,rgba(71,74,79,.95));
+}
+body.night .mosque-main,body.night .mosque-roof,body.night .dome,
+body.night .dome-neck,body.night .minaret,body.night .minaret::before {
+    background:linear-gradient(100deg,#273449,#657184 28%,#34465c 58%,#7c8290 80%,#28364b);
+}
+.dome { box-shadow:inset -12px 0 20px rgba(0,0,0,.18),inset 10px 0 18px rgba(255,255,255,.15),0 8px 18px rgba(0,0,0,.13); }
+.mosque-window,.minaret-window {
+    background:linear-gradient(180deg,rgba(255,231,172,.62),rgba(255,170,79,.22));
+    box-shadow:0 0 14px rgba(255,190,102,.28),inset 0 0 9px rgba(255,244,210,.55);
+}
+body.night .mosque-window,body.night .minaret-window {
+    background:linear-gradient(180deg,rgba(255,220,150,.92),rgba(255,169,75,.46));
+    box-shadow:0 0 18px rgba(255,194,106,.48),0 0 32px rgba(255,179,90,.18);
+}
+.main-door { background:linear-gradient(90deg,rgba(49,42,37,.4),rgba(214,176,112,.25),rgba(49,42,37,.4)); }
+
+/* Fireworks only appear during the two-day Eid approach at night. */
+.fireworks { position:absolute; inset:0; z-index:2; pointer-events:none; opacity:0; overflow:hidden; }
+body.night.eid-approach .fireworks { opacity:1; }
+.fireworks span {
+    position:absolute; top:22%; left:18%; width:4px; height:4px; border-radius:50%;
+    background:#ffe7a5; box-shadow:0 0 5px 2px #ffe7a5,0 -28px 0 -1px #ffe7a5,20px -20px 0 -1px #f6c8ff,
+      28px 0 0 -1px #ffe7a5,20px 20px 0 -1px #b8e6ff,0 28px 0 -1px #ffe7a5,
+      -20px 20px 0 -1px #ffd4a6,-28px 0 0 -1px #b8e6ff,-20px -20px 0 -1px #ffe7a5;
+    animation:fireworkBurst 2.8s ease-out infinite;
+}
+.fireworks span:nth-child(2) { left:78%;top:17%;animation-delay:.8s;transform:scale(.8); }
+.fireworks span:nth-child(3) { left:55%;top:36%;animation-delay:1.6s;transform:scale(.65); }
+.fireworks span:nth-child(4) { left:34%;top:12%;animation-delay:2.1s;transform:scale(.7); }
+.fireworks span:nth-child(5) { left:90%;top:42%;animation-delay:1.1s;transform:scale(.55); }
+@keyframes fireworkBurst {
+    0% { opacity:0; transform:scale(.15); }
+    18% { opacity:1; }
+    70% { opacity:.8; transform:scale(1.25); }
+    100% { opacity:0; transform:scale(1.6); }
+}
+body.eid-approach .ketupat-scene { filter:drop-shadow(0 0 14px rgba(255,216,137,.25)); }
+@media (max-width:600px) {
+    .mosque-wrapper { height:290px; }
+    .mosque-wrapper .lantern-left { left:2%; }
+    .mosque-wrapper .lantern-right { right:2%; }
+    .mosque-wrapper .lantern { transform-origin:top center; }
+    .mosque-wrapper .lantern-body { width:29px; height:42px; }
+    .mosque-wrapper .lantern-body::before { inset:5px; }
+}
+@media (prefers-reduced-motion:reduce) {
+    .lantern,.fireworks span,.star,.moon,.ketupat { animation-duration:20s !important; }
+}
+
+
+/* Architectural detailing for a more dimensional mosque silhouette */
+.mosque-main {
+    background:
+      repeating-linear-gradient(0deg,transparent 0 24px,rgba(255,244,218,.075) 24px 25px),
+      repeating-linear-gradient(90deg,transparent 0 56px,rgba(35,39,45,.09) 56px 57px),
+      linear-gradient(100deg,#6f7374 0%,#c0b69e 22%,#858783 48%,#c9b99a 76%,#666c70 100%);
+    border-top:4px solid rgba(239,224,192,.34);
+    box-shadow:0 16px 28px rgba(24,31,40,.2),inset 0 7px 10px rgba(255,255,255,.13),inset 0 -9px 14px rgba(0,0,0,.15);
+}
+body.night .mosque-main {
+    background:
+      repeating-linear-gradient(0deg,transparent 0 24px,rgba(220,231,245,.07) 24px 25px),
+      repeating-linear-gradient(90deg,transparent 0 56px,rgba(0,0,0,.12) 56px 57px),
+      linear-gradient(100deg,#25354b,#667184 25%,#35475c 52%,#748091 78%,#25344a);
+}
+.dome {
+    background:
+      repeating-linear-gradient(90deg,transparent 0 18px,rgba(255,255,255,.11) 18px 20px),
+      radial-gradient(ellipse at 36% 22%,rgba(255,255,255,.26),transparent 40%),
+      linear-gradient(100deg,#555e66,#b9b29e 28%,#7c8588 58%,#d0bc96 82%,#505a63);
+    border:1px solid rgba(255,241,211,.3);
+}
+.dome::after {
+    box-shadow:inset 0 0 14px rgba(255,255,255,.12);
+}
+.mosque-roof {
+    height:30px;
+    border-top:2px solid rgba(255,245,220,.25);
+    filter:drop-shadow(0 5px 5px rgba(0,0,0,.13));
+}
+.minaret {
+    border-left:1px solid rgba(255,255,255,.2);
+    border-right:1px solid rgba(0,0,0,.16);
+    box-shadow:inset 5px 0 9px rgba(255,255,255,.1),inset -6px 0 10px rgba(0,0,0,.15),0 7px 14px rgba(0,0,0,.13);
+}
+.mosque-window {
+    border:2px solid rgba(226,208,171,.5);
+    border-radius:20px 20px 3px 3px;
+}
+
+
+/* Panel doa mandiri, tidak masuk navigasi utama */
+.dua-hub{max-width:900px;margin:18px auto 24px;padding:22px;border-radius:26px;text-align:center}
+.dua-hub-heading h2{margin:6px 0;color:#40372d;font-size:clamp(21px,5vw,28px)}.dua-hub-heading p{margin:0 0 18px;color:#847666;font-size:13px}.dua-kicker{font-size:10px;font-weight:900;letter-spacing:.2em;color:#a17c4d}
+.dua-button-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.dua-action{min-width:0;padding:15px 10px;border:1px solid rgba(255,255,255,.72);border-radius:18px;background:rgba(255,255,255,.38);color:#4b3c2e;display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;font:inherit;box-shadow:0 8px 22px rgba(95,65,36,.06)}.dua-action span{font-family:"Noto Naskh Arabic","Amiri","Scheherazade New",serif;font-size:21px;line-height:1.8;color:#92734b;font-weight:600}.dua-action strong{font-size:13px}.dua-action small{font-size:10px;color:#857766}
+body.night .dua-hub-heading h2,body.night .dua-action{color:#f0e5d4}body.night .dua-action{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.16)}body.night .dua-hub-heading p,body.night .dua-action small{color:#c5b7a4}
+.dua-modal{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(20,17,15,.68);backdrop-filter:blur(8px)}.dua-modal.open{display:flex}.dua-dialog{position:relative;width:min(100%,540px);max-height:85vh;overflow:auto;padding:28px 22px 24px;border-radius:25px;background:linear-gradient(145deg,#fff3e5,#f4dfc9);color:#46372b;text-align:center;box-shadow:0 24px 80px rgba(0,0,0,.28)}.dua-close{position:absolute;right:13px;top:9px;border:0;border-radius:50%;width:36px;height:36px;font-size:26px;color:#614b37;background:rgba(110,80,48,.1)}.dua-dialog h2{margin:9px 30px 18px;font-size:23px}.dua-arabic{font-family:"Noto Naskh Arabic","Amiri","Scheherazade New",serif;font-size:clamp(27px,7vw,36px);font-weight:600;line-height:2.15;letter-spacing:0;color:#76552f;margin:18px 0;unicode-bidi:plaintext;text-rendering:optimizeLegibility}.dua-translit{font-size:14px;line-height:1.9;font-style:italic;color:#725f4b;margin:14px 0}.dua-meaning{font-size:14px;line-height:1.8;color:#514638}.dua-note{font-size:11px;line-height:1.6;color:#897762;border-top:1px solid rgba(120,90,55,.18);padding-top:12px;margin-top:18px}@media(max-width:420px){.dua-hub{padding:17px 13px}.dua-action{padding:13px 7px}.dua-action strong{font-size:12px}.dua-action small{font-size:9px}}
+
+
+/* Native browser notification controls */
+.notify-settings{margin-top:22px;padding:16px;border:1px solid rgba(255,255,255,.48);border-radius:20px;background:rgba(255,255,255,.20);display:grid;gap:12px}
+.notify-setting{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 2px}
+.notify-setting+ .notify-setting{border-top:1px solid rgba(255,255,255,.35);padding-top:16px}
+.notify-setting strong{display:block;color:var(--text,#44372b);font-size:14px}
+.notify-setting small{display:block;margin-top:4px;color:var(--muted,#786b5c);font-size:11px;line-height:1.45}
+.notify-toggle{position:relative;z-index:5;pointer-events:auto;touch-action:manipulation;cursor:pointer;min-width:66px;border:1px solid rgba(255,255,255,.7);border-radius:999px;padding:10px 14px;background:rgba(90,75,55,.12);color:var(--text,#44372b);font-weight:800;font-size:12px}
+.notify-toggle.is-on{background:#426b50;color:white;border-color:#426b50}
+.notify-toggle:disabled{opacity:.55}
+.notify-status{margin:0;color:var(--muted,#786b5c);font-size:11px;line-height:1.5}
+
 </style>
 </head>
 
@@ -4035,18 +4224,6 @@ body.night .splash-card p {
 <!-- =========================================================
      LANTERNS
 ========================================================= -->
-
-<div class="lanterns">
-
-    <div class="lantern lantern-left">
-        <div class="lantern-body"></div>
-    </div>
-
-    <div class="lantern lantern-right">
-        <div class="lantern-body"></div>
-    </div>
-
-</div>
 
 <!-- =========================================================
      SPLASH
@@ -4172,6 +4349,15 @@ body.night .splash-card p {
     ====================================================== -->
 
     <div class="mosque-wrapper">
+
+        <div class="lanterns" aria-hidden="true">
+            <div class="lantern lantern-left"><div class="lantern-body"></div></div>
+            <div class="lantern lantern-right"><div class="lantern-body"></div></div>
+        </div>
+
+        <div class="fireworks" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span>
+        </div>
 
         <div class="moon"></div>
 
@@ -4420,6 +4606,18 @@ body.night .splash-card p {
      CONTENT
 ========================================================= -->
 
+<!-- PANDUAN DOA RAMADHAN - PANEL TERPISAH DARI MENU UTAMA -->
+<section class="dua-hub glass" aria-label="Doa dan niat Ramadhan">
+ <div class="dua-hub-heading"><span class="dua-kicker">PANDUAN IBADAH</span><h2>Doa & Niat Ramadhan</h2><p>Kumpulan bacaan penting dalam panel tersendiri.</p></div>
+ <div class="dua-button-grid">
+  <button class="dua-action" type="button" data-dua="niat"><span>نِيَّةُ الصَّوْمِ</span><strong>Niat Puasa</strong><small>Bacaan niat harian</small></button>
+  <button class="dua-action" type="button" data-dua="buka"><span>دُعَاءُ الْإِفْطَارِ</span><strong>Doa Berbuka</strong><small>Doa saat berbuka</small></button>
+  <button class="dua-action" type="button" data-dua="niatTarawih"><span>نِيَّةُ صَلَاةِ التَّرَاوِيحِ</span><strong>Niat Salat Tarawih</strong><small>Niat salat sunnah Ramadhan</small></button>
+  <button class="dua-action" type="button" data-dua="niatIed"><span>نِيَّةُ صَلَاةِ الْعِيدِ</span><strong>Niat Salat Idulfitri</strong><small>Niat salat hari raya</small></button>
+ </div>
+</section>
+<div class="dua-modal" id="duaModal" aria-hidden="true"><div class="dua-dialog" role="dialog" aria-modal="true" aria-labelledby="duaTitle"><button class="dua-close" type="button" id="duaClose" aria-label="Tutup">×</button><div class="dua-kicker">PANDUAN BACAAN</div><h2 id="duaTitle">Doa Ramadhan</h2><div class="dua-arabic" id="duaArabic" dir="rtl"></div><div class="dua-translit" id="duaTranslit"></div><p class="dua-meaning" id="duaMeaning"></p><p class="dua-note" id="duaNote"></p></div></div>
+
 <section class="content">
 
     <section class="card glass">
@@ -4531,72 +4729,8 @@ body.night .splash-card p {
 
         </div>
 
-        <div
-            class="fasting-bar"
-            id="fastingBar"
-        >
-
-            <div class="fasting-item imsak">
-
-                <div class="fasting-label">
-                    Imsak
-                </div>
-
-                <div
-                    class="fasting-time"
-                    id="fastingImsak"
-                >
-                    --:--
-                </div>
-
-                <div class="fasting-hint">
-                    Batas sahur
-                </div>
-
-            </div>
-
-            <div class="fasting-item buka">
-
-                <div class="fasting-label">
-                    Buka Puasa
-                </div>
-
-                <div
-                    class="fasting-time"
-                    id="fastingBuka"
-                >
-                    --:--
-                </div>
-
-                <div class="fasting-hint">
-                    Maghrib
-                </div>
-
-            </div>
-
-        </div>
-
         <div class="prayers">
-
-            <div
-                class="prayer"
-                data-prayer="Imsak"
-            >
-
-                <div class="prayer-name">
-                    Imsak
-                </div>
-
-                <div
-                    class="prayer-time"
-                    id="imsak"
-                >
-                    --:--
-                </div>
-
-            </div>
-
-            <div
+<div
                 class="prayer"
                 data-prayer="Fajr"
             >
@@ -4688,6 +4822,75 @@ body.night .splash-card p {
 
         </div>
 
+        <div class="notify-settings" aria-label="Notifikasi jadwal salat">
+          <div class="notify-setting">
+            <div><strong>Notifikasi Salat</strong><small>Subuh, Dzuhur, Ashar, Maghrib, dan Isya</small></div>
+            <button type="button" class="notify-toggle" id="prayerNotifyToggle" aria-pressed="false">OFF</button>
+          </div>
+          <p class="notify-status" id="prayerNotifyStatus" role="status">Notifikasi salat OFF.</p>
+        </div>
+
+    </section>
+
+    <section class="card glass fasting-card" id="fastingScheduleCard" aria-label="Jadwal Imsak dan puasa">
+      <div class="card-header">
+        <div class="card-title">
+          <h3>Jadwal Imsak & Puasa</h3>
+          <p>Waktu sahur dan berbuka mengikuti kota yang dipilih</p>
+        </div>
+      </div>
+        <div
+            class="fasting-bar"
+            id="fastingBar"
+        >
+
+            <div class="fasting-item imsak">
+
+                <div class="fasting-label">
+                    Imsak
+                </div>
+
+                <div
+                    class="fasting-time"
+                    id="fastingImsak"
+                >
+                    --:--
+                </div>
+
+                <div class="fasting-hint">
+                    Batas sahur
+                </div>
+
+            </div>
+
+            <div class="fasting-item buka">
+
+                <div class="fasting-label">
+                    Buka Puasa
+                </div>
+
+                <div
+                    class="fasting-time"
+                    id="fastingBuka"
+                >
+                    --:--
+                </div>
+
+                <div class="fasting-hint">
+                    Maghrib
+                </div>
+
+            </div>
+
+        </div>
+
+      <div class="fasting-notify-settings" aria-label="Pengaturan notifikasi puasa">
+        <div class="notify-setting">
+          <div><strong>Notifikasi Imsak & Buka Puasa</strong><small>Pengingat Imsak dan waktu berbuka saat Ramadan</small></div>
+          <button type="button" class="notify-toggle" id="fastingNotifyToggle" aria-pressed="false">OFF</button>
+        </div>
+        <p class="notify-status" id="fastingNotifyStatus" role="status">Notifikasi puasa OFF.</p>
+      </div>
     </section>
 
     <aside class="card glass info">
@@ -5159,7 +5362,7 @@ function updateClock() {
             }
         ).format(now);
 
-    updateTheme();
+    updateSkyAtmosphere();
 
     updatePrayerHighlight();
 }
@@ -5241,33 +5444,39 @@ function updateTheme() {
 ========================================================= */
 
 async function getHijriToday() {
-
-    const date =
-        formatDate(
-            getJakartaDate()
-        );
-
-    const url =
-        `${CONFIG.api}/timingsByCity/${date}` +
-        `?city=Jakarta` +
-        `&country=Indonesia` +
-        `&method=${CONFIG.method}` +
-        `&timezone=Asia%2FJakarta`;
-
-    const response =
-        await fetch(url);
-
-    if (!response.ok) {
-
-        throw new Error(
-            "Gagal mengambil kalender Hijriah."
-        );
+    const date = formatDate(getJakartaDate());
+    const url = `${CONFIG.api}/timingsByCity/${date}?city=Jakarta&country=Indonesia&method=${CONFIG.method}&timezone=Asia%2FJakarta`;
+    try {
+        const response = await fetch(url);
+        if (!response.ok) throw new Error("Kalender API tidak tersedia");
+        const json = await response.json();
+        if (!json?.data?.date?.hijri) throw new Error("Format kalender tidak valid");
+        return json.data.date.hijri;
+    } catch (error) {
+        // Fallback kalender Hijriah tabular: tetap bekerja meski Intl/API tidak tersedia.
+        const gregorian = getJakartaDate();
+        const jd = Math.floor((gregorian.getTime() / 86400000) + 2440587.5);
+        const islamicYear = Math.floor((30 * (jd - 1948439) + 10646) / 10631);
+        const islamicMonth = Math.min(12, Math.max(1, Math.ceil((jd - (29 + islamicToJD(islamicYear, 1, 1))) / 29.5) + 1));
+        const islamicDay = jd - islamicToJD(islamicYear, islamicMonth, 1) + 1;
+        return {day:String(islamicDay),month:{number:islamicMonth,en:"Hijri month"},year:String(islamicYear),_fallback:true};
     }
+}
 
-    const json =
-        await response.json();
+function islamicToJD(year, month, day) {
+    return day + Math.ceil(29.5 * (month - 1)) + (year - 1) * 354 + Math.floor((3 + 11 * year) / 30) + 1948439 - 1;
+}
 
-    return json.data.date.hijri;
+function getIslamicParts(date) {
+    try {
+        const parts = new Intl.DateTimeFormat("en-u-ca-islamic-umalqura-nu-latn", {timeZone:"Asia/Jakarta",day:"numeric",month:"numeric",year:"numeric"}).formatToParts(date);
+        const get = type => Number(parts.find(part => part.type === type)?.value || 0);
+        if (get("month") && get("year")) return {day:get("day"),month:get("month"),year:get("year")};
+    } catch (_) {}
+    const jd = Math.floor((date.getTime() / 86400000) + 2440587.5);
+    const year = Math.floor((30 * (jd - 1948439) + 10646) / 10631);
+    const month = Math.min(12, Math.max(1, Math.ceil((jd - islamicToJD(year, 1, 1) - 1) / 29.5) + 1));
+    return {day:jd-islamicToJD(year,month,1)+1,month,year};
 }
 
 /* =========================================================
@@ -5275,93 +5484,16 @@ async function getHijriToday() {
 ========================================================= */
 
 async function getNextRamadan() {
-
-    const hijri =
-        await getHijriToday();
-
-    hijriToday =
-        hijri;
-
-    const currentYear =
-        Number(hijri.year);
-
-    const currentMonth =
-        Number(hijri.month.number);
-
-    const currentDay =
-        Number(hijri.day);
-
-    let targetHijriYear =
-        currentYear;
-
-    let targetMonth =
-        9;
-
-    if (
-        currentMonth === 9
-    ) {
-
-        targetMonth =
-            10;
-
-    } else if (
-        currentMonth > 10 ||
-        (
-            currentMonth === 10 &&
-            currentDay > 1
-        )
-    ) {
-
-        targetHijriYear++;
-
-        targetMonth =
-            9;
-
-    } else if (
-        currentMonth === 10 &&
-        currentDay === 1
-    ) {
-
-        targetMonth =
-            10;
+    const hijri = await getHijriToday(); hijriToday = hijri;
+    const currentMonth = Number(hijri.month.number);
+    const today = getJakartaDate(); today.setHours(0,0,0,0);
+    const targetYear = Number(hijri.year) + (currentMonth >= 9 ? 1 : 0);
+    for (let offset=0; offset<=400; offset++) {
+        const candidate = new Date(today); candidate.setDate(today.getDate()+offset);
+        const parts = getIslamicParts(candidate);
+        if (parts.month===9 && parts.day===1 && parts.year>=targetYear) return candidate;
     }
-
-    const url =
-        `${CONFIG.api}/hToG/1-${targetMonth}-${targetHijriYear}`;
-
-    const response =
-        await fetch(url);
-
-    if (!response.ok) {
-
-        throw new Error(
-            "Konversi tanggal target gagal."
-        );
-    }
-
-    const json =
-        await response.json();
-
-    const dateString =
-        json.data.gregorian.date;
-
-    const [
-        day,
-        month,
-        year
-    ] =
-        dateString
-            .split("-")
-            .map(Number);
-
-    return new Date(
-        year,
-        month - 1,
-        day,
-        0,
-        0,
-        0
-    );
+    return new Date(today.getFullYear()+1,1,8);
 }
 
 /* =========================================================
@@ -5492,147 +5624,145 @@ function updateCountdown() {
    PRAYER API
 ========================================================= */
 
+const CITY_COORDS = {
+    Jakarta:[-6.2088,106.8456], Bandung:[-6.9175,107.6191],
+    Surabaya:[-7.2575,112.7521], Medan:[3.5952,98.6722],
+    Makassar:[-5.1477,119.4327], Semarang:[-6.9667,110.4167],
+    Yogyakarta:[-7.7956,110.3695], Palembang:[-2.9761,104.7754],
+    Depok:[-6.4025,106.7942], Tangerang:[-6.1783,106.6319],
+    Bekasi:[-6.2383,106.9756], Denpasar:[-8.6705,115.2126],
+    "Bandar Lampung":[-5.3971,105.2668], Banjarmasin:[-3.3194,114.5908],
+    Balikpapan:[-1.2654,116.8312], Padang:[-0.9471,100.4172],
+    Pekanbaru:[0.5071,101.4478], Pontianak:[-0.0263,109.3425],
+    Manado:[1.4748,124.8421], Mataram:[-8.5833,116.1167],
+    Jayapura:[-2.5916,140.6690]
+};
+
+function getZoneOffsetMinutes(date, timeZone) {
+    const parts = new Intl.DateTimeFormat("en-US", {
+        timeZone, timeZoneName:"shortOffset", hour:"2-digit", minute:"2-digit", hour12:false
+    }).formatToParts(date);
+    const label = parts.find(x=>x.type==="timeZoneName")?.value || "GMT+7";
+    const m = label.match(/GMT([+-])(\d{1,2})(?::?(\d{2}))?/);
+    if (!m) return 420;
+    return (m[1]==="-"?-1:1)*(Number(m[2])*60+Number(m[3]||0));
+}
+
+function offlinePrayerTimes(city) {
+    const coords = CITY_COORDS[city] || CITY_COORDS.Jakarta;
+    const [lat, lon] = coords;
+    const zone = CITIES[city]?.timezone || "Asia/Jakarta";
+    const date = new Date(new Date().toLocaleString("en-US",{timeZone:zone}));
+    const dayOfYear = Math.floor((Date.UTC(date.getFullYear(),date.getMonth(),date.getDate())-Date.UTC(date.getFullYear(),0,0))/86400000);
+    const gamma = 2*Math.PI/365*(dayOfYear-1);
+    const eq = 229.18*(0.000075+0.001868*Math.cos(gamma)-0.032077*Math.sin(gamma)-0.014615*Math.cos(2*gamma)-0.040849*Math.sin(2*gamma));
+    const decl = 0.006918-0.399912*Math.cos(gamma)+0.070257*Math.sin(gamma)-0.006758*Math.cos(2*gamma)+0.000907*Math.sin(2*gamma)-0.002697*Math.cos(3*gamma)+0.00148*Math.sin(3*gamma);
+    const rad = Math.PI/180, phi=lat*rad;
+    const offset = getZoneOffsetMinutes(date,zone);
+    const noon = 720-4*lon-eq+offset;
+    const hourAngle = altitude => {
+        const c=(Math.sin(altitude*rad)-Math.sin(phi)*Math.sin(decl))/(Math.cos(phi)*Math.cos(decl));
+        return Math.acos(Math.max(-1,Math.min(1,c)))/rad;
+    };
+    const solarTime = (alt, sign) => noon + sign*4*hourAngle(alt);
+    const asrAltitude = Math.atan(1/(1+Math.tan(Math.abs(phi-decl))))/rad;
+    const fmt = mins => {
+        mins=((Math.round(mins)%1440)+1440)%1440;
+        return String(Math.floor(mins/60)).padStart(2,"0")+":"+String(mins%60).padStart(2,"0");
+    };
+    const fajr=solarTime(-20,-1), sunrise=solarTime(-0.833,-1);
+    const dhuhr=noon+2, asr=solarTime(asrAltitude,1);
+    const maghrib=solarTime(-0.833,1)+1, isha=solarTime(-18,1);
+    return {Imsak:fmt(fajr-10), Fajr:fmt(fajr), Dhuhr:fmt(dhuhr), Asr:fmt(asr), Maghrib:fmt(maghrib), Isha:fmt(isha), Sunrise:fmt(sunrise)};
+}
+
+function displayPrayerTimes(timings, city, sourceLabel) {
+    // Imsak is displayed in its own fasting card; older markup may not have an #imsak tile.
+    const imsakTile = $("imsak");
+    if (imsakTile) imsakTile.textContent = cleanTime(timings.Imsak);
+    $("fajr").textContent=cleanTime(timings.Fajr);
+    $("dhuhr").textContent=cleanTime(timings.Dhuhr);
+    $("asr").textContent=cleanTime(timings.Asr);
+    $("maghrib").textContent=cleanTime(timings.Maghrib);
+    $("isha").textContent=cleanTime(timings.Isha);
+    $("fastingImsak").textContent=cleanTime(timings.Imsak);
+    $("fastingBuka").textContent=cleanTime(timings.Maghrib);
+    prayerDate.textContent=new Intl.DateTimeFormat("id-ID",{timeZone:CITIES[city]?.timezone||"Asia/Jakarta",weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(new Date());
+    apiStatus.textContent=`Jadwal ${city} · ${sourceLabel}`;
+    updatePrayerHighlight();
+}
+
+let prayerRequestSequence = 0;
 async function loadPrayerTimes() {
+    const city=citySelect.value;
+    const data=CITIES[city];
+    if (!data) return;
+    const requestId=++prayerRequestSequence;
+    currentCity.textContent=city;
+    const cityDate = new Date(new Date().toLocaleString("en-US",{timeZone:data.timezone||"Asia/Jakarta"}));
+    const date=formatDate(cityDate);
+    const cacheKey=`${city}_${date}`;
+    if (prayerLoadedKey===cacheKey) return;
 
-    const city =
-        citySelect.value;
-
-    const data =
-        CITIES[city];
-
-    if (!data) {
-        return;
-    }
-
-    currentCity.textContent =
-        city;
-
-    const date =
-        formatDate(
-            getJakartaDate()
-        );
-
-    const cacheKey =
-        `${city}_${date}`;
-
-    if (
-        prayerLoadedKey === cacheKey
-    ) {
-        return;
-    }
-
-    prayerLoadedKey =
-        cacheKey;
-
-    prayerDate.textContent =
-        "Memuat jadwal...";
-
-    apiStatus.textContent =
-        "Mengambil data jadwal salat...";
-
-    const url =
-        `${CONFIG.api}/timingsByCity/${date}` +
-        `?city=${encodeURIComponent(data.city)}` +
-        `&country=${encodeURIComponent(data.country)}` +
-        `&method=${CONFIG.method}` +
-        `&timezone=${encodeURIComponent(data.timezone)}`;
-
+    // Show a previously saved schedule immediately while refreshing it.
     try {
-
-        const response =
-            await fetch(url);
-
-        if (!response.ok) {
-
-            throw new Error(
-                `HTTP ${response.status}`
-            );
-        }
-
-        const json =
-            await response.json();
-
-        const timings =
-            json.data.timings;
-
-        $("imsak").textContent =
-            cleanTime(
-                timings.Imsak
-            );
-
-        $("fajr").textContent =
-            cleanTime(
-                timings.Fajr
-            );
-
-        $("dhuhr").textContent =
-            cleanTime(
-                timings.Dhuhr
-            );
-
-        $("asr").textContent =
-            cleanTime(
-                timings.Asr
-            );
-
-        $("maghrib").textContent =
-            cleanTime(
-                timings.Maghrib
-            );
-
-        $("isha").textContent =
-            cleanTime(
-                timings.Isha
-            );
-
-        $("fastingImsak").textContent =
-            cleanTime(
-                timings.Imsak
-            );
-
-        $("fastingBuka").textContent =
-            cleanTime(
-                timings.Maghrib
-            );
-
-        prayerDate.textContent =
-            json.data.date.readable;
-
-        apiStatus.textContent =
-            `Jadwal ${city} · Metode KEMENAG Indonesia`;
-
-        updatePrayerHighlight();
-
-    } catch (error) {
-
-        console.error(
-            "Prayer API:",
-            error
-        );
-
-        prayerDate.textContent =
-            "Gagal memuat jadwal";
-
-        apiStatus.textContent =
-            "Server jadwal salat tidak dapat diakses.";
-
-        [
-            "imsak",
-            "fajr",
-            "dhuhr",
-            "asr",
-            "maghrib",
-            "isha",
-            "fastingImsak",
-            "fastingBuka"
-        ].forEach(
-            id => {
-
-                $(id).textContent =
-                    "--:--";
-            }
-        );
+      const cached=JSON.parse(localStorage.getItem("ramadhanPrayerCache")||"{}");
+      if(cached[cacheKey]?.timings) displayPrayerTimes(cached[cacheKey].timings,city,"Cache lokal · memperbarui");
+      else {
+        const immediateFallback = offlinePrayerTimes(city);
+        displayPrayerTimes(immediateFallback,city,"Kalkulasi lokal sementara · mengambil jadwal resmi");
+        apiStatus.textContent="Jadwal lokal ditampilkan sementara; sedang mencoba sinkronisasi.";
+      }
+    } catch (_) {
+      prayerDate.textContent="Memuat jadwal salat...";
+      apiStatus.textContent="Menghubungkan ke sumber jadwal...";
     }
+
+    const url=`${CONFIG.api}/timingsByCity/${date}?city=${encodeURIComponent(data.city)}&country=${encodeURIComponent(data.country)}&method=20`;
+    let lastError=null;
+    for(let attempt=0;attempt<2;attempt++) {
+      try {
+        const controller=new AbortController();
+        const timeout=setTimeout(()=>controller.abort(),12000);
+        let response;
+        try { response=await fetch(url,{signal:controller.signal,cache:"no-store"}); }
+        finally { clearTimeout(timeout); }
+        if(!response.ok) throw new Error(`HTTP ${response.status}`);
+        const json=await response.json();
+        const timings=json?.data?.timings;
+        const required=["Fajr","Dhuhr","Asr","Maghrib","Isha"];
+        if(!timings || required.some(k=>!/^\d{1,2}:\d{2}/.test(String(timings[k]||"")))) throw new Error("Data jadwal tidak lengkap");
+        const clean={...timings,Imsak:timings.Imsak||cleanTimeFromMinutes(toMinutes(timings.Fajr)-10)};
+        if(requestId!==prayerRequestSequence || city!==citySelect.value) return;
+        displayPrayerTimes(clean,city,"Aladhan · metode 20");
+        prayerLoadedKey=cacheKey;
+        try {
+          const cache=JSON.parse(localStorage.getItem("ramadhanPrayerCache")||"{}");
+          cache[cacheKey]={timings:clean,savedAt:Date.now()};
+          const keys=Object.keys(cache); if(keys.length>40) for(const k of keys.slice(0,keys.length-30)) delete cache[k];
+          localStorage.setItem("ramadhanPrayerCache",JSON.stringify(cache));
+        } catch (_) {}
+        return;
+      } catch(error) {
+        lastError=error;
+        if(attempt===0) await new Promise(resolve=>setTimeout(resolve,900));
+      }
+    }
+    if(requestId!==prayerRequestSequence || city!==citySelect.value) return;
+    console.warn("Prayer API tidak tersedia, memakai kalkulasi lokal:",lastError);
+    const fallback=offlinePrayerTimes(city);
+    displayPrayerTimes(fallback,city,"Kalkulasi astronomi offline · perkiraan");
+    prayerLoadedKey=cacheKey;
+    try {
+      const cache=JSON.parse(localStorage.getItem("ramadhanPrayerCache")||"{}");
+      cache[cacheKey]={timings:fallback,savedAt:Date.now(),offline:true};
+      localStorage.setItem("ramadhanPrayerCache",JSON.stringify(cache));
+    } catch (_) {}
+}
+
+function cleanTimeFromMinutes(mins) {
+    mins=((mins%1440)+1440)%1440;
+    return String(Math.floor(mins/60)).padStart(2,"0")+":"+String(mins%60).padStart(2,"0");
 }
 
 function cleanTime(value) {
@@ -6174,6 +6304,9 @@ openButton.addEventListener(
    CITY CHANGE
 ========================================================= */
 
+document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible") checkScheduledNotifications(); });
+window.addEventListener("focus",checkScheduledNotifications);
+
 citySelect.addEventListener(
     "change",
     () => {
@@ -6185,11 +6318,219 @@ citySelect.addEventListener(
     }
 );
 
+
+/* =========================================================
+   REAL-TIME SKY + SEASONAL DISPLAY
+========================================================= */
+function getJakartaClockParts() {
+    const parts = new Intl.DateTimeFormat("en-GB", {
+        timeZone:"Asia/Jakarta", hour:"2-digit", minute:"2-digit",
+        second:"2-digit", hour12:false
+    }).formatToParts(new Date());
+    const out = {};
+    for (const part of parts) if (part.type !== "literal") out[part.type] = Number(part.value);
+    return out;
+}
+function mixHex(a,b,t) {
+    const ca = a.match(/[0-9a-f]{2}/gi).map(v=>parseInt(v,16));
+    const cb = b.match(/[0-9a-f]{2}/gi).map(v=>parseInt(v,16));
+    return "#" + ca.map((v,i)=>Math.round(v+(cb[i]-v)*t).toString(16).padStart(2,"0")).join("");
+}
+function updateSkyAtmosphere() {
+    const p = getJakartaClockParts();
+    const minute = p.hour*60+p.minute+p.second/60;
+    const keyframes = [
+        [0,"#101d36","#233b5b","#344a68"],
+        [300,"#496987","#a5c4dc","#d6e4ed"],
+        [540,"#b7d4e7","#e7eef1","#f4e7d5"],
+        [780,"#d5e3e9","#f5f2e9","#f1dfc6"],
+        [960,"#d88c68","#efb17e","#f6d3a0"],
+        [1110,"#263b59","#172b49","#101c34"],
+        [1440,"#101d36","#233b5b","#344a68"]
+    ];
+    let a=keyframes[0], b=keyframes[keyframes.length-1];
+    for (let i=0;i<keyframes.length-1;i++) {
+        if (minute>=keyframes[i][0] && minute<=keyframes[i+1][0]) {
+            a=keyframes[i]; b=keyframes[i+1]; break;
+        }
+    }
+    const t=Math.max(0,Math.min(1,(minute-a[0])/(b[0]-a[0])));
+    const root=document.body;
+    root.style.setProperty("--sky-top",mixHex(a[1],b[1],t));
+    root.style.setProperty("--sky-mid",mixHex(a[2],b[2],t));
+    root.style.setProperty("--sky-bottom",mixHex(a[3],b[3],t));
+    root.classList.remove("day","sunset","night");
+    if (minute>=300 && minute<960) root.classList.add("day");
+    else if (minute>=960 && minute<1110) root.classList.add("sunset");
+    else root.classList.add("night");
+    const mode = document.getElementById("timeMode");
+    if (mode) mode.textContent = minute<300 ? "Dini hari" : minute<540 ? "Pagi" : minute<960 ? "Siang" : minute<1110 ? "Sore" : "Malam";
+    root.classList.toggle("night-eid",root.classList.contains("eid-approach") && (minute>=1110 || minute<300));
+}
+function updatePrayerHighlight() {
+    const city=citySelect?.value || "Jakarta";
+    const zone=CITIES[city]?.timezone || "Asia/Jakarta";
+    const parts=new Intl.DateTimeFormat("en-GB",{timeZone:zone,hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date());
+    let h=0,m=0;
+    for(const part of parts){if(part.type==="hour")h=Number(part.value);if(part.type==="minute")m=Number(part.value);}
+    const current=h*60+m;
+    document.querySelectorAll(".prayer").forEach(el=>el.classList.remove("active"));
+    const order=["Imsak","Fajr","Dhuhr","Asr","Maghrib","Isha"];
+    let active=null;
+    for(const name of order){
+        const el=document.querySelector(`[data-prayer="${name}"]`);
+        const mins=toMinutes(el?.querySelector(".prayer-time")?.textContent||"");
+        if(mins!==null && current>=mins) active=el;
+    }
+    if(active) active.classList.add("active");
+}
+const originalApplyPeriodUI = applyPeriodUI;
+async function applyPeriodUI() {
+    const hijri = hijriToday || await getHijriToday().catch(()=>null);
+    const month = hijri ? Number(hijri.month.number) : 0;
+    const day = hijri ? Number(hijri.day) : 0;
+    await originalApplyPeriodUI();
+    const today = getJakartaDate();
+    today.setHours(0,0,0,0);
+    const eidTarget = ramadanDate ? new Date(ramadanDate) : null;
+    if (eidTarget) eidTarget.setHours(0,0,0,0);
+    const daysUntilEid = eidTarget ? Math.round((eidTarget-today)/86400000) : 99;
+    const approachingEid = month===9 && daysUntilEid>=0 && daysUntilEid<=2;
+    document.body.classList.toggle("ramadan",month===9);
+    document.body.classList.toggle("eid-approach",approachingEid);
+    if (approachingEid) document.body.classList.add("ketupat");
+    updateSkyAtmosphere();
+}
+
+/* =========================================================
+   NATIVE BROWSER NOTIFICATIONS
+   Runs while this page is open; background push requires a server.
+========================================================= */
+const NOTIFY_KEYS = { prayer: "ramadhanPrayerNotify", fasting: "ramadhanFastingNotify" };
+let notifyTimer = null;
+function notifyEnabled(kind) { try { return localStorage.getItem(NOTIFY_KEYS[kind]) === "1"; } catch (_) { return false; } }
+function setNotifyEnabled(kind, value) { try { localStorage.setItem(NOTIFY_KEYS[kind], value ? "1" : "0"); } catch (_) {} }
+function updateNotifyControls() {
+  for (const [kind,id] of [["prayer","prayerNotifyToggle"],["fasting","fastingNotifyToggle"]]) {
+    const button=$(id); if(!button) continue;
+    const on=notifyEnabled(kind); button.textContent=on?"ON":"OFF";
+    button.classList.toggle("is-on",on); button.setAttribute("aria-pressed",String(on));
+  }
+  const message = !("Notification" in window)
+    ? "Browser ini tidak mendukung notifikasi. Coba buka situs melalui Chrome."
+    : Notification.permission==="denied"
+      ? "Izin notifikasi diblokir. Ubah izin situs dari pengaturan browser."
+      : Notification.permission!=="granted" && (notifyEnabled("prayer")||notifyEnabled("fasting"))
+        ? "Izin browser belum diberikan. Tekan tombol ON untuk meminta izin."
+        : "Notifikasi hanya berjalan saat halaman situs terbuka. Untuk notifikasi saat browser ditutup diperlukan layanan Push.";
+  const prayerStatus=$("prayerNotifyStatus");
+  const fastingStatus=$("fastingNotifyStatus");
+  if(prayerStatus) prayerStatus.textContent=notifyEnabled("prayer") ? message : "Notifikasi salat OFF.";
+  if(fastingStatus) fastingStatus.textContent=notifyEnabled("fasting") ? message : "Notifikasi puasa OFF.";
+}
+async function toggleNativeNotifications(kind) {
+  const status=$(kind==="fasting"?"fastingNotifyStatus":"prayerNotifyStatus");
+  const next=!notifyEnabled(kind);
+  const button=$(kind==="fasting"?"fastingNotifyToggle":"prayerNotifyToggle");
+  if (button) button.disabled=true;
+  try {
+    if(next) {
+      if(!window.isSecureContext) {
+        if(status) status.textContent="Belum aktif: browser memblokir izin notifikasi pada file lokal/content://. Publikasikan ke HTTPS (misalnya Vercel), lalu buka alamat https:// tersebut.";
+        updateNotifyControls();
+        return;
+      }
+      if(!("Notification" in window)) {
+        if(status) status.textContent="Browser ini tidak mendukung notifikasi. Buka dengan Chrome terbaru.";
+        return;
+      }
+      let permission=Notification.permission;
+      if(permission!=="granted") permission=await Notification.requestPermission();
+      if(permission!=="granted") {
+        if(status) status.textContent=permission==="denied"?"Izin diblokir. Ubah izin Notifikasi untuk situs ini di pengaturan Chrome.":"Izin belum diberikan; notifikasi tetap OFF.";
+        updateNotifyControls();
+        return;
+      }
+    }
+    setNotifyEnabled(kind,next);
+    updateNotifyControls();
+    if(status) status.textContent=next?"AKTIF. Pengingat akan dikirim saat jadwal tiba selama halaman website tetap terbuka.":"Notifikasi dimatikan.";
+    if(next) checkScheduledNotifications();
+  } catch(error) {
+    console.error("Pengaturan notifikasi gagal:",error);
+    if(status) status.textContent="Tidak bisa mengaktifkan notifikasi: "+(error?.message||"kesalahan browser");
+  } finally {
+    if(button) button.disabled=false;
+  }
+}
+// Pasang listener langsung pada kedua tombol agar tap di perangkat sentuh tertangani.
+for (const [id, kind] of [["prayerNotifyToggle", "prayer"], ["fastingNotifyToggle", "fasting"]]) {
+  const button = $(id);
+  if (button) {
+    button.addEventListener("click", event => {
+      event.preventDefault();
+      toggleNativeNotifications(kind);
+    }, { passive: false });
+  }
+}
+function cityClockParts() {
+  const zone=CITIES[citySelect?.value]?.timezone||"Asia/Jakarta";
+  const parts=new Intl.DateTimeFormat("en-GB",{timeZone:zone,year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false}).formatToParts(new Date());
+  const o={}; for(const x of parts) if(x.type!=="literal") o[x.type]=Number(x.value);
+  if(o.hour===24)o.hour=0;
+  return { ...o, zone, dateKey:`${o.year}-${pad(o.month)}-${pad(o.day)}` };
+}
+function fireScheduleNotification(kind,name,time,clock) {
+  if(!time || time==="--:--" || !window.isSecureContext || !("Notification" in window) || Notification.permission!=="granted") return;
+  const nowMinute=clock.hour*60+clock.minute;
+  if(nowMinute!==toMinutes(time) || clock.second>20) return;
+  let sent={}; try{sent=JSON.parse(localStorage.getItem("ramadhanNotifySent")||"{}");}catch(_){sent={};}
+  const key=`${clock.dateKey}|${citySelect.value}|${kind}|${name}`;
+  if(sent[key]) return;
+  const title=kind==="fasting"?(name==="Imsak"?"Waktu Imsak":"Waktu Berbuka Puasa"): `Waktu Salat ${name}`;
+  const body=kind==="fasting"?(name==="Imsak"?`Imsak ${time} · ${citySelect.value}`:`Maghrib / buka puasa ${time} · ${citySelect.value}`):`${name} · ${time} · ${citySelect.value}`;
+  try {
+    new Notification(title,{body,tag:`ramadhan-${key}`,icon:""});
+    sent[key]=Date.now();
+    const keys=Object.keys(sent); if(keys.length>100) for(const old of keys.slice(0,keys.length-80)) delete sent[old];
+    localStorage.setItem("ramadhanNotifySent",JSON.stringify(sent));
+  } catch(error) { console.warn("Notifikasi browser gagal:",error); }
+}
+function checkScheduledNotifications() {
+  if(document.visibilityState==="hidden" && !notifyEnabled("prayer") && !notifyEnabled("fasting")) return;
+  if(!window.isSecureContext || !("Notification" in window) || Notification.permission!=="granted") return;
+  const clock=cityClockParts();
+  if(notifyEnabled("prayer")) for(const name of ["Fajr","Dhuhr","Asr","Maghrib","Isha"]) {
+    const id={Fajr:"fajr",Dhuhr:"dhuhr",Asr:"asr",Maghrib:"maghrib",Isha:"isha"}[name];
+    fireScheduleNotification("prayer",name,$(id)?.textContent?.trim(),clock);
+  }
+  if(notifyEnabled("fasting") && document.body.classList.contains("ramadan")) {
+    fireScheduleNotification("fasting","Imsak",$("fastingImsak")?.textContent?.trim(),clock);
+    fireScheduleNotification("fasting","Buka",$("fastingBuka")?.textContent?.trim(),clock);
+  }
+}
+function startNativeNotificationChecks() {
+  updateNotifyControls();
+  if(notifyTimer) clearInterval(notifyTimer);
+  notifyTimer=setInterval(checkScheduledNotifications,5000);
+  checkScheduledNotifications();
+}
+
 /* =========================================================
    INITIALIZATION
 ========================================================= */
 
 async function initialize() {
+
+    // Jadwal salat dan pengaturan notifikasi dimulai langsung;
+    // jangan menunggu API kalender Hijriah yang bisa lambat/tidak merespons.
+    try {
+        loadPrayerTimes();
+        startNativeNotificationChecks();
+    } catch (startupError) {
+        console.error("Gagal memulai jadwal/notifikasi:", startupError);
+        if (apiStatus) apiStatus.textContent = "Gagal memulai jadwal. Muat ulang halaman.";
+    }
 
     updateClock();
 
@@ -6254,13 +6595,29 @@ async function initialize() {
                 0
             );
 
-        ramadanDescription.textContent =
-            "API kalender Hijriah sedang tidak tersedia.";
-
-        updateCountdown();
+        try {
+            hijriToday = await getHijriToday();
+            ramadanDate = await getNextRamadan();
+            ramadanTitle.textContent = "Menuju Ramadhan";
+            ramadanDescription.textContent = "Tanggal perkiraan dari kalender Hijriah lokal; dapat berbeda satu hari sesuai rukyat.";
+            ramadanStatus.textContent = "Perhitungan lokal · waktu Indonesia";
+            systemStatus.textContent = "Kalender lokal aktif";
+            updateCountdown();
+            await applyPeriodUI();
+        } catch (fallbackError) {
+            console.warn("Kalender lokal:", fallbackError);
+            ramadanTitle.textContent = "Menuju Ramadhan";
+            ramadanDescription.textContent = "Menggunakan perhitungan kalender lokal. Tanggal dapat berbeda satu hari dari penetapan resmi.";
+            ramadanStatus.textContent = "Kalender lokal";
+            systemStatus.textContent = "Kalender lokal aktif";
+            hijriToday = getIslamicParts(getJakartaDate());
+            ramadanDate = await getNextRamadan();
+            updateCountdown();
+            await applyPeriodUI();
+        }
     }
 
-    await loadPrayerTimes();
+    // Jadwal sudah dimulai di awal initialize agar tidak tertahan sinkronisasi kalender.
 
     setInterval(
         () => {
@@ -6297,6 +6654,17 @@ async function initialize() {
         60 * 1000
     );
 }
+
+
+const duaContent={
+ niat:{title:"Niat Puasa Ramadhan",arabic:"نَوَيْتُ صَوْمَ غَدٍ عَنْ أَدَاءِ فَرْضِ شَهْرِ رَمَضَانَ هَذِهِ السَّنَةِ لِلّٰهِ تَعَالَى",translit:"Nawaitu shauma ghadin ‘an adā’i fardhi syahri Ramadhāna hādzihis-sanati lillāhi ta‘ālā.",meaning:"Aku berniat berpuasa esok hari untuk menunaikan kewajiban di bulan Ramadhan tahun ini karena Allah Ta’ala.",note:"Lafaz niat dapat berbeda menurut mazhab dan kebiasaan. Niat pada dasarnya berada di dalam hati."},
+ buka:{title:"Doa Berbuka Puasa",arabic:"ذَهَبَ الظَّمَأُ وَابْتَلَّتِ الْعُرُوقُ وَثَبَتَ الْأَجْرُ إِنْ شَاءَ اللَّهُ",translit:"Dzahabazh-zhama’u wabtallatil-‘urūqu wa tsabatal-ajru insyā Allāh.",meaning:"Telah hilang dahaga, telah basah urat-urat, dan telah tetap pahala, insya Allah.",note:"Ini salah satu doa berbuka yang diriwayatkan dan banyak diajarkan."},
+ niatTarawih:{title:"Niat Salat Tarawih",arabic:"أُصَلِّي سُنَّةَ التَّرَاوِيحِ رَكْعَتَيْنِ لِلّٰهِ تَعَالَى",translit:"Ushallī sunnatat-tarāwīḥi rak‘ataini lillāhi ta‘ālā.",meaning:"Aku berniat salat sunnah Tarawih dua rakaat karena Allah Ta’ala.",note:"Lafaz ini contoh niat yang umum diajarkan. Niat yang utama adalah kehendak di dalam hati; jumlah rakaat dan cara pelaksanaannya mengikuti tuntunan yang dianut."},
+ niatIed:{title:"Niat Salat Idulfitri",arabic:"أُصَلِّي سُنَّةَ عِيدِ الْفِطْرِ رَكْعَتَيْنِ مَأْمُومًا لِلّٰهِ تَعَالَى",translit:"Ushallī sunnata ‘īdil-fiṭri rak‘ataini ma’mūman lillāhi ta‘ālā.",meaning:"Aku berniat salat sunnah Idulfitri dua rakaat sebagai makmum karena Allah Ta’ala.",note:"Jika menjadi imam, kata ma’mūman dapat diganti imāman. Niat di dalam hati sudah mencukupi; lafaz dapat berbeda menurut tuntunan setempat."}
+};
+const duaModal=document.getElementById("duaModal");function closeDua(){duaModal?.classList.remove("open");duaModal?.setAttribute("aria-hidden","true");}
+document.querySelectorAll("[data-dua]").forEach(button=>button.addEventListener("click",()=>{const item=duaContent[button.dataset.dua];if(!item)return;for(const [id,key] of [["duaTitle","title"],["duaArabic","arabic"],["duaTranslit","translit"],["duaMeaning","meaning"],["duaNote","note"]])document.getElementById(id).textContent=item[key];duaModal.classList.add("open");duaModal.setAttribute("aria-hidden","false");}));
+document.getElementById("duaClose")?.addEventListener("click",closeDua);duaModal?.addEventListener("click",event=>{if(event.target===duaModal)closeDua();});document.addEventListener("keydown",event=>{if(event.key==="Escape")closeDua();});
 
 /* =========================================================
    START
